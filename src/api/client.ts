@@ -6,14 +6,30 @@ import {
   HealthCheckData,
 } from '@/types/api.types';
 
-let getAccessTokenFn: (() => string | null) | null = null;
+type AccessTokenGetter = (() => string | null) | null;
+type TokenRefreshHandler = (() => Promise<string | null>) | null;
+
+interface RetryableRequestConfig extends InternalAxiosRequestConfig {
+  _retry?: boolean;
+}
+
+let getAccessTokenFn: AccessTokenGetter = null;
+let refreshTokensFn: TokenRefreshHandler = null;
+let inflightRefreshPromise: Promise<string | null> | null = null;
 
 /**
- * Registers an external token provider (wired in Module 02 AuthContext)
+ * Registers an external token provider (wired in AuthContext)
  * so Axios attaches Bearer tokens without introducing circular imports.
  */
-export function registerAccessTokenProvider(getter: () => string | null): void {
+export function registerAccessTokenProvider(getter: AccessTokenGetter): void {
   getAccessTokenFn = getter;
+}
+
+/**
+ * Registers a single-flight refresh handler used when protected endpoints return 401.
+ */
+export function registerTokenRefreshHandler(handler: TokenRefreshHandler): void {
+  refreshTokensFn = handler;
 }
 
 export const apiClient = axios.create({
@@ -31,6 +47,51 @@ apiClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   }
   return config;
 });
+
+function isAuthEndpointWithoutRefresh(url: string): boolean {
+  return (
+    url.includes('/auth/login') ||
+    url.includes('/auth/register') ||
+    url.includes('/auth/refresh')
+  );
+}
+
+apiClient.interceptors.response.use(
+  (response) => response,
+  async (error: unknown) => {
+    if (!axios.isAxiosError(error) || error.response?.status !== 401) {
+      return Promise.reject(error);
+    }
+
+    const originalConfig = error.config as RetryableRequestConfig | undefined;
+    const url = originalConfig?.url ?? '';
+
+    if (
+      !originalConfig ||
+      originalConfig._retry ||
+      isAuthEndpointWithoutRefresh(url) ||
+      !refreshTokensFn
+    ) {
+      return Promise.reject(error);
+    }
+
+    originalConfig._retry = true;
+
+    if (!inflightRefreshPromise) {
+      inflightRefreshPromise = refreshTokensFn().finally(() => {
+        inflightRefreshPromise = null;
+      });
+    }
+
+    const nextAccessToken = await inflightRefreshPromise;
+    if (!nextAccessToken) {
+      return Promise.reject(error);
+    }
+
+    originalConfig.headers.Authorization = `Bearer ${nextAccessToken}`;
+    return apiClient(originalConfig);
+  }
+);
 
 /**
  * Extracts a human-readable message from structured backend ApiErrorResponse payloads
