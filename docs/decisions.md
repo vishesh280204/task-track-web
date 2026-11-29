@@ -109,3 +109,9 @@ Log of technical decisions made during implementation. (Entries 1–4 captured d
 - **Chose:** Wrapping Axios 401 responses in a shared `inflightRefreshPromise` via `registerTokenRefreshHandler` (`src/api/client.ts`) and letting `<ProtectedRoute>`/`<PublicOnlyRoute>` handle redirects declaratively from `AuthContext` state (`logout()` simply clears tokens and React Query cache without calling `useNavigate()`).
 - **Rejected:** Firing duplicate concurrent `/auth/refresh` requests for simultaneous 401s or coupling `AuthProvider` directly to React Router hooks.
 - **Why:** Prevents token-rotation race conditions when parallel dashboard/project/alert queries hit an expired access JWT, avoids infinite retry loops on `/auth/*` endpoints, and clears React Query cache immediately on sign-out so subsequent logins never see prior users' cached data.
+
+## Decision 19 — Accessible Modal Primitive & Cross-Query Invalidation on Project Mutations
+
+- **Chose:** Building a zero-dependency accessible `Modal` (`src/components/ui/modal.tsx` with `role="dialog"`, `aria-modal="true"`, backdrop & `Escape` dismissal) and invalidating `['projects']`, `['project', id]`, `['tasks']`, `['dashboard']`, and `['alerts']` on project archive/restore and member removal mutations.
+- **Rejected:** Pull-in heavy external dialog portals before needed or only invalidating the single active `['projects', filter]` cache key.
+- **Why:** Keeps bundle size small and tests deterministic in `jsdom`, while guaranteeing that archiving a project or removing a project member (which cascades task unassignments server-side) immediately refreshes project tabs, task lists, dashboard counts, and overdue alerts.
