@@ -214,3 +214,19 @@ Requested a full breakdown plan for a MERN Project & Task Tracking assignment ac
 
 ### What you corrected
 - Updated `tsconfig.json` (`include: ["src"]`) and switched `vite.config.ts` to ESM `fileURLToPath(new URL('./src', import.meta.url))` + `vitest/config`'s `defineConfig` after `tsc --noEmit` reported missing Node type globals (`__dirname`, `path`) on `vite.config.ts`.
+
+---
+
+## 15. Module 02 Frontend — `02_ui_auth`
+
+### Prompt given
+> I have made some chang in the code in header.ts, and api.types.ts . Examine that and continue, with 02 frontend
+
+### What we built
+- Created branch `02_ui_auth` from `main` in `/frontend` and committed the alignment fix (`HealthCheckData.database.status` & `Header.tsx` optional chaining matching `/api/health`).
+- Implemented token storage (`src/lib/authStorage.ts`), auth API calls (`src/api/auth.ts`), and single-flight 401 auto-refresh + retry interceptor in `src/api/client.ts`.
+- Added `AuthContext` & `useAuth` hook (`src/contexts/AuthContext.tsx`, `src/hooks/useAuth.ts`), `ProtectedRoute` / `PublicOnlyRoute` guards (`src/components/auth/`), `LoginPage` (with demo quick-fill preset buttons), `RegisterPage`, and authenticated user/role badge + Sign Out actions in `Sidebar.tsx` and `Header.tsx`.
+- Updated `setup.test.tsx` with authenticated test fixtures and added `src/__tests__/auth.test.tsx`; `typecheck`, `build`, and all 2 Vitest test files (9/9 tests) passed.
+
+### What you corrected
+- Fixed `HealthCheckData.database` (`{ status }`) in `src/types/api.types.ts` and `Header.tsx` (after manual check against backend `/api/health`) and fixed `auth.test.tsx`'s `beforeEach` mock restoration so `fetchApiHealth` never returned `undefined` across tests.

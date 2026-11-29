@@ -2,7 +2,7 @@
 
 ## Moving Pieces and How They Talk
 
-1. **Frontend SPA (`/frontend`, `task-track-web` — Module 01 implemented):** React 18 + Vite + TypeScript single-page application using Tailwind CSS, shadcn/ui design tokens & primitives, TanStack Query, React Router, Axios, and Zustand (`uiStore`). Communicates with the backend exclusively via HTTPS REST JSON endpoints under `/api/*` using `Authorization: Bearer <token>` headers (`VITE_API_BASE_URL`).
+1. **Frontend SPA (`/frontend`, `task-track-web` — Modules 01–02 implemented):** React 18 + Vite + TypeScript single-page application using Tailwind CSS, shadcn/ui design tokens & primitives, TanStack Query, React Router (`ProtectedRoute` / `PublicOnlyRoute`), `AuthContext`, Axios (`apiClient` with Bearer header + single-flight 401 token refresh), and Zustand (`uiStore`). Communicates with the backend exclusively via HTTPS REST JSON endpoints under `/api/*` using `Authorization: Bearer <token>` headers (`VITE_API_BASE_URL`).
 2. **Backend REST API (`/backend`, `task-track-api` — Modules 01–12 implemented, Backend Complete):** Node.js + Express + TypeScript server structured in layers:
    - `config/`: Zod environment variable validation (`env.ts`, including DB, CORS, and JWT secrets) and Mongoose connection management (`db.ts`)
    - `routes/`, `validators/`, & `controllers/`: HTTP routing, Zod request validation (`validateBody`, `validateParams`, `validateQuery`), and request/response handling (`/api/health`, `/api/auth/*`, `/api/alerts/*`, `/api/dashboard`, `/api/projects/*`, `/api/tasks/*`, `/api/users/*`)
