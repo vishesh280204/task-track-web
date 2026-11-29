@@ -1,10 +1,10 @@
-import { useQuery } from '@tanstack/react-query';
-import { Bell, Menu } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { fetchApiHealth } from '@/api/client';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { useUiStore } from '@/stores/uiStore';
+import { useQuery } from "@tanstack/react-query";
+import { Bell, Menu } from "lucide-react";
+import { Link } from "react-router-dom";
+import { fetchApiHealth } from "@/api/client";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { useUiStore } from "@/stores/uiStore";
 
 interface HeaderProps {
   alertCount?: number;
@@ -14,7 +14,7 @@ export function Header({ alertCount = 0 }: HeaderProps) {
   const { toggleSidebar } = useUiStore();
 
   const { data: health, isError } = useQuery({
-    queryKey: ['api-health'],
+    queryKey: ["api-health"],
     queryFn: fetchApiHealth,
     retry: false,
     staleTime: 60_000,
@@ -42,7 +42,8 @@ export function Header({ alertCount = 0 }: HeaderProps) {
       <div className="flex items-center gap-3">
         {health ? (
           <Badge variant="success" className="hidden sm:inline-flex">
-            API {health.status.toUpperCase()} ({health.database})
+            API {health.status.toUpperCase()} (
+            {health.database?.status ?? "unknown"})
           </Badge>
         ) : isError ? (
           <Badge variant="warning" className="hidden sm:inline-flex">

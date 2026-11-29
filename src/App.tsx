@@ -1,11 +1,8 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { AppLayout } from '@/components/layout/AppLayout';
-import { NotFoundPage } from '@/pages/NotFoundPage';
-import {
-  DashboardShellPage,
-  PlaceholderModulePage,
-} from '@/pages/ShellPages';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { AppLayout } from "@/components/layout/AppLayout";
+import { NotFoundPage } from "@/pages/NotFoundPage";
+import { DashboardShellPage, PlaceholderModulePage } from "@/pages/ShellPages";
 
 export function createAppQueryClient(): QueryClient {
   return new QueryClient({

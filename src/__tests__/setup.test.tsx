@@ -27,7 +27,7 @@ vi.mock('@/api/client', async () => {
       status: 'ok',
       uptime: 12,
       environment: 'test',
-      database: 'connected',
+      database: { status: 'connected' },
       timestamp: '2026-11-29T00:00:00.000Z',
     }),
   };
