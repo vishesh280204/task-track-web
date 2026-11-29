@@ -37,7 +37,8 @@ Work is split into separate backend (`/backend`, `01_api_*` branches) and fronte
 | `11_api_alerts` | 45 min | ~10 min | Done | `Alert` model, atomic upsert sync (`GET /api/alerts`, `GET /api/alerts/count`), owner/assignee-scoped `PATCH /api/alerts/:id/dismiss`, due-date re-trigger, 98 tests passing |
 | `12_api_seed_deploy` | 30 min | ~15 min | Done | Idempotent `src/seed.ts` (2 managers, 3 members, 5 projects, 24 tasks, history, alerts), `render.yaml`, env docs, `SUBMISSION.md` draft, 100 tests passing |
 | `01_ui_setup` | 30 min | ~10 min | Done | Vite + React 18 + TS, Tailwind/shadcn tokens & primitives, Axios client, Zustand drawer store, TanStack Query, `AppLayout`, Vitest (4 tests passing) |
-| `02_ui_auth` – `11_ui_polish_deploy` | ~7.5 hr | — | Pending | Scheduled next |
+| `02_ui_auth` | 45 min | ~15 min | Done | `AuthContext`, token persistence + single-flight 401 refresh, `LoginPage`, `RegisterPage`, `ProtectedRoute`, Sidebar/Header sign-out, 9 tests passing |
+| `03_ui_projects` – `11_ui_polish_deploy` | ~7 hr | — | Pending | Scheduled next |
 
 ## What Was Cut When Running Short
 

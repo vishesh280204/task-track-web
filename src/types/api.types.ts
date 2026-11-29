@@ -18,9 +18,11 @@ export interface ApiErrorResponse {
 }
 
 export interface HealthCheckData {
-  status: 'ok';
+  status: "ok";
   uptime: number;
   environment: string;
-  database: 'disconnected' | 'connected' | 'connecting' | 'disconnecting';
+  database: {
+    status: "disconnected" | "connected" | "connecting" | "disconnecting";
+  };
   timestamp: string;
 }

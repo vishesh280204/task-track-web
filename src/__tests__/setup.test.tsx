@@ -27,7 +27,7 @@ vi.mock('@/api/client', async () => {
       status: 'ok',
       uptime: 12,
       environment: 'test',
-      database: 'connected',
+      database: { status: 'connected' },
       timestamp: '2026-11-29T00:00:00.000Z',
     }),
   };
@@ -40,7 +40,20 @@ function renderRoutes(initialEntries: string[] = ['/']) {
   return render(
     <QueryClientProvider client={queryClient}>
       <MemoryRouter initialEntries={initialEntries}>
-        <AppRoutes />
+        <AppRoutes
+          initialUser={{
+            id: 'user-1',
+            name: 'Maya Lin',
+            email: 'maya.manager@tasktrack.dev',
+            role: 'manager',
+            createdAt: '2026-11-29T00:00:00.000Z',
+            updatedAt: '2026-11-29T00:00:00.000Z',
+          }}
+          initialTokens={{
+            accessToken: 'test-access-token',
+            refreshToken: 'test-refresh-token',
+          }}
+        />
       </MemoryRouter>
     </QueryClientProvider>
   );

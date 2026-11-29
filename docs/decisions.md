@@ -103,3 +103,9 @@ Log of technical decisions made during implementation. (Entries 1–4 captured d
 - **Chose:** Registering the Bearer token lookup on `apiClient` via `registerAccessTokenProvider()` (`src/api/client.ts`) and separating `<AppRoutes />` from `<BrowserRouter>` in `src/App.tsx`.
 - **Rejected:** Tightly coupling Axios interceptors directly to React context or inline-mounting `<BrowserRouter>` directly inside `AppRoutes`.
 - **Why:** Prevents circular module dependencies before Module 02 `AuthContext` lands, isolates client-side UI drawer state (`useUiStore` in Zustand) from server state (TanStack Query), and lets Vitest component tests wrap `<AppRoutes />` in `<MemoryRouter>` cleanly.
+
+## Decision 18 — Single-Flight 401 Token Refresh & Router-Decoupled `AuthContext`
+
+- **Chose:** Wrapping Axios 401 responses in a shared `inflightRefreshPromise` via `registerTokenRefreshHandler` (`src/api/client.ts`) and letting `<ProtectedRoute>`/`<PublicOnlyRoute>` handle redirects declaratively from `AuthContext` state (`logout()` simply clears tokens and React Query cache without calling `useNavigate()`).
+- **Rejected:** Firing duplicate concurrent `/auth/refresh` requests for simultaneous 401s or coupling `AuthProvider` directly to React Router hooks.
+- **Why:** Prevents token-rotation race conditions when parallel dashboard/project/alert queries hit an expired access JWT, avoids infinite retry loops on `/auth/*` endpoints, and clears React Query cache immediately on sign-out so subsequent logins never see prior users' cached data.
