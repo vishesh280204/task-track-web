@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { AxiosError, AxiosHeaders } from 'axios';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import * as projectsApi from '@/api/projects';
 import {
   apiClient,
   getApiErrorMessage,
@@ -63,6 +64,7 @@ describe('Module 01 Frontend Setup & Layout Shell', () => {
   beforeEach(() => {
     useUiStore.setState({ sidebarOpen: false });
     registerAccessTokenProvider(() => null);
+    vi.spyOn(projectsApi, 'fetchProjects').mockResolvedValue([]);
   });
 
   it('merges Tailwind class names cleanly via cn()', () => {

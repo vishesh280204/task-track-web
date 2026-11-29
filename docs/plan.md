@@ -38,7 +38,8 @@ Work is split into separate backend (`/backend`, `01_api_*` branches) and fronte
 | `12_api_seed_deploy` | 30 min | ~15 min | Done | Idempotent `src/seed.ts` (2 managers, 3 members, 5 projects, 24 tasks, history, alerts), `render.yaml`, env docs, `SUBMISSION.md` draft, 100 tests passing |
 | `01_ui_setup` | 30 min | ~10 min | Done | Vite + React 18 + TS, Tailwind/shadcn tokens & primitives, Axios client, Zustand drawer store, TanStack Query, `AppLayout`, Vitest (4 tests passing) |
 | `02_ui_auth` | 45 min | ~15 min | Done | `AuthContext`, token persistence + single-flight 401 refresh, `LoginPage`, `RegisterPage`, `ProtectedRoute`, Sidebar/Header sign-out, 9 tests passing |
-| `03_ui_projects` – `11_ui_polish_deploy` | ~7 hr | — | Pending | Scheduled next |
+| `03_ui_projects` | 1 hr | ~15 min | Done | `ProjectsPage` (active/archived/all tabs, search), `ProjectFormModal`, `ProjectDetailPage`, manager-only actions & member roster management, 12 tests passing |
+| `04_ui_tasks` – `11_ui_polish_deploy` | ~6 hr | — | Pending | Scheduled next |
 
 ## What Was Cut When Running Short
 

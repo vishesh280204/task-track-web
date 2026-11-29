@@ -230,3 +230,19 @@ Requested a full breakdown plan for a MERN Project & Task Tracking assignment ac
 
 ### What you corrected
 - Fixed `HealthCheckData.database` (`{ status }`) in `src/types/api.types.ts` and `Header.tsx` (after manual check against backend `/api/health`) and fixed `auth.test.tsx`'s `beforeEach` mock restoration so `fetchApiHealth` never returned `undefined` across tests.
+
+---
+
+## 16. Module 03 Frontend — `03_ui_projects`
+
+### Prompt given
+> Start Module 03 Frontend
+
+### What we built
+- Created branch `03_ui_projects` from `main` in `/frontend`.
+- Added `src/types/project.types.ts`, `src/api/projects.ts` (active/archived/all listing, detail, create, update, archive/restore, add/remove members), `src/api/users.ts`, and reusable `Modal`, `Textarea`, and `Select` primitives (`src/components/ui/`).
+- Implemented `ProjectCard`, `ProjectFormModal` (key auto-uppercase, regex/length validation, owner picker, create/edit support), `ProjectMembersCard` (manager-only member add/remove filtered against existing members), `ProjectsPage` (Active/Archived/All tabs + text search), and `ProjectDetailPage` (banner for archived state, manager controls, members sidebar, tasks panel slot), wired into `src/App.tsx`.
+- Added `src/__tests__/projects.test.tsx` and updated `setup.test.tsx` / `auth.test.tsx` `/projects` mocks; `typecheck`, `build`, and all 3 Vitest test files (12/12 tests) passed.
+
+### What you corrected
+- Scoped `projects.test.tsx` assertions cleanly with `findByLabelText` (waiting for async `fetchUsers` population) and `getAllByText` (accounting for user names appearing in both `Sidebar`/`Header` and the member list), and mocked `fetchProjects` in `auth.test.tsx` once `/projects` switched from placeholder to live query.
