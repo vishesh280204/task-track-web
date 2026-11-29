@@ -6,6 +6,8 @@ import { AppLayout } from "@/components/layout/AppLayout";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { LoginPage } from "@/pages/LoginPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
+import { ProjectDetailPage } from "@/pages/ProjectDetailPage";
+import { ProjectsPage } from "@/pages/ProjectsPage";
 import { RegisterPage } from "@/pages/RegisterPage";
 import { DashboardShellPage, PlaceholderModulePage } from "@/pages/ShellPages";
 import { AuthTokens, PublicUser } from "@/types/auth.types";
@@ -38,26 +40,8 @@ export function AppRoutes({ initialUser, initialTokens }: AppRoutesProps = {}) {
         <Route element={<ProtectedRoute />}>
           <Route element={<AppLayout />}>
             <Route path="/" element={<DashboardShellPage />} />
-            <Route
-              path="/projects"
-              element={
-                <PlaceholderModulePage
-                  title="Projects"
-                  description="Create, edit, archive, and manage client project rosters."
-                  moduleLabel="UI Module 03"
-                />
-              }
-            />
-            <Route
-              path="/projects/:id"
-              element={
-                <PlaceholderModulePage
-                  title="Project Detail"
-                  description="Project task board, member roster, and dependency workflows."
-                  moduleLabel="UI Module 03 / 04"
-                />
-              }
-            />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/projects/:id" element={<ProjectDetailPage />} />
             <Route
               path="/tasks"
               element={
