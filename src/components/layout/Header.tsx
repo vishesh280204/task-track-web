@@ -1,9 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
-import { Bell, Menu } from "lucide-react";
+import { Bell, LogOut, Menu } from "lucide-react";
 import { Link } from "react-router-dom";
 import { fetchApiHealth } from "@/api/client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/useAuth";
 import { useUiStore } from "@/stores/uiStore";
 
 interface HeaderProps {
@@ -12,6 +13,7 @@ interface HeaderProps {
 
 export function Header({ alertCount = 0 }: HeaderProps) {
   const { toggleSidebar } = useUiStore();
+  const { user, isManager, logout } = useAuth();
 
   const { data: health, isError } = useQuery({
     queryKey: ["api-health"],
@@ -67,6 +69,31 @@ export function Header({ alertCount = 0 }: HeaderProps) {
             </span>
           ) : null}
         </Link>
+
+        {user ? (
+          <div className="flex items-center gap-2 pl-1">
+            <div className="hidden items-center gap-2 rounded-md border bg-secondary/50 px-2.5 py-1 md:flex">
+              <span className="text-xs font-medium text-slate-800">
+                {user.name}
+              </span>
+              <Badge
+                variant={isManager ? "default" : "outline"}
+                className="px-1.5 py-0 text-[10px] capitalize"
+              >
+                {user.role}
+              </Badge>
+            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Sign out"
+              onClick={logout}
+              className="text-slate-600 hover:text-slate-900"
+            >
+              <LogOut className="h-4 w-4" />
+            </Button>
+          </div>
+        ) : null}
       </div>
     </header>
   );
