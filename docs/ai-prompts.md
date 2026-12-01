@@ -295,3 +295,20 @@ Requested a full breakdown plan for a MERN Project & Task Tracking assignment ac
 
 ### What you corrected
 - Renamed the cross-navigation button in `TasksPage`'s header to `View My Tasks` so `/tasks` never exposes two links named `My Tasks` (which collided with the sidebar link assertion in `setup.test.tsx`).
+
+---
+
+## 20. Module 07 Frontend — `07_ui_bulk_csv`
+
+### Prompt given
+> Start Module 07 Frontend.
+
+### What we built
+- Created branch `07_ui_bulk_csv` from `main` in `/frontend`.
+- Added `BulkTaskAction`, `BulkTasksInput`, `BulkTaskResultItem`, and `BulkTaskResponse` (`src/types/task.types.ts`), `parseContentDispositionFilename` / `triggerBlobDownload` (`src/lib/download.ts`), and `bulkUpdateTasks` / `exportTasksCsv` (`src/api/tasks.ts`, stripping pagination params and parsing `Blob` JSON errors cleanly).
+- Built `BulkTaskToolbar` & `BulkTaskResultBanner` (`src/components/tasks/BulkTaskToolbar.tsx`) supporting batch status changes, user assign/unassign, due-date set/clear, max-100 batch guard, cache invalidation across task/dashboard/alert/history queries, and per-task partial failure summaries.
+- Integrated per-row and `"Select all on page"` checkboxes, bulk selection retention for failed items, and the `Export CSV` header action into `TasksPage` (`src/pages/TasksPage.tsx`).
+- Added `src/__tests__/bulkAndCsv.test.tsx` (`typecheck`, `vite build`, and all 7 Vitest test files / 22 tests passing).
+
+### What you corrected
+- Added safe `URL.createObjectURL` / `URL.revokeObjectURL` descriptor stubbing + restoration in `bulkAndCsv.test.tsx` for deterministic `jsdom` CSV Blob download verification.
