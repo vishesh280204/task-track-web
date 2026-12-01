@@ -15,6 +15,7 @@ import {
   registerAccessTokenProvider,
 } from '@/api/client';
 import { AppRoutes } from '@/App';
+import { AppErrorBoundary } from '@/components/common/AppErrorBoundary';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorState } from '@/components/common/ErrorState';
 import { LoadingState } from '@/components/common/LoadingState';
@@ -204,5 +205,33 @@ describe('Module 01 Frontend Setup & Layout Shell', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Server unreachable');
     await user.click(screen.getByRole('button', { name: 'Try again' }));
     expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  it('catches unexpected render errors via AppErrorBoundary and recovers on reset', async () => {
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    let shouldThrow = true;
+
+    function MaybeBrokenWidget() {
+      if (shouldThrow) {
+        throw new Error('Unexpected chart payload');
+      }
+      return <div>Recovered content</div>;
+    }
+
+    const user = userEvent.setup();
+    render(
+      <AppErrorBoundary>
+        <MaybeBrokenWidget />
+      </AppErrorBoundary>
+    );
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Something went wrong');
+    expect(screen.getByRole('alert')).toHaveTextContent('Unexpected chart payload');
+
+    shouldThrow = false;
+    await user.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(screen.getByText('Recovered content')).toBeInTheDocument();
+
+    consoleSpy.mockRestore();
   });
 });

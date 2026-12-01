@@ -361,3 +361,20 @@ Requested a full breakdown plan for a MERN Project & Task Tracking assignment ac
 
 ### What you corrected
 - Separated `['alerts', 'list']` and `['alerts', 'count']` cache keys while preserving `['alerts']` prefix invalidation so task mutations and alert dismissals refresh both the notification badge and alerts list without type collisions.
+
+---
+
+## 24. Module 11 Frontend — `11_ui_polish_deploy`
+
+### Prompt given
+> Start Module 11 Frontend.
+
+### What we built
+- Created branch `11_ui_polish_deploy` from `main` in `/frontend`.
+- Added `frontend/vercel.json` SPA rewrite (`/(.*) -> /index.html`) for production deep-link support on Vercel.
+- Implemented `AppErrorBoundary` (`src/components/common/AppErrorBoundary.tsx`) wrapping `<App />` (`src/App.tsx`), removed unused placeholder `ShellPages.tsx`, and added `AppErrorBoundary` recovery unit test coverage in `src/__tests__/setup.test.tsx`.
+- Executed full-stack verification: Backend (`/backend`: `tsc --noEmit`, `tsc -p tsconfig.build.json`, 16 Jest suites / 100 tests passing) and Frontend (`/frontend`: `tsc --noEmit`, `vite build`, 10 Vitest suites / 29 tests passing).
+- Finalized `/frontend/README.md`, `documents/SUBMISSION.md`, synced `docs/*`, and `progress.md` (**100% of Backend Modules 01–12 and Frontend Modules 01–11 complete**).
+
+### What you corrected
+- Updated `documents/SUBMISSION.md` goal statuses from `Partial (BE Done / FE Pending)` to `Done` across all 10 Core Goals once Frontend Modules 01–11 finished and passed verification.

@@ -157,3 +157,9 @@ Log of technical decisions made during implementation. (Entries 1–4 captured d
 - **Chose:** Querying `['alerts', 'count']` from `AppLayout` (`fetchAlertsCount`) to feed both `Sidebar` and `Header` badges, and `['alerts', 'list']` from `AlertsPage` (`fetchAlerts`), while invalidating the shared `['alerts']` prefix on alert dismissal and across task/project/assignee mutations.
 - **Rejected:** Storing both the `number` count and `AlertListResponse` object under the exact same `['alerts']` key, or polling aggressively with short `setInterval` timers.
 - **Why:** Prevents mismatched cache shape reads between count badges and the alerts page, keeps every task completion, due-date update, unassignment, and dismissal instantaneously in sync across the shell and alerts view via TanStack Query prefix invalidation, and avoids noisy timer side effects in unit tests.
+
+## Decision 27 — Vercel SPA Fallback Rewrite & Top-Level `AppErrorBoundary`
+
+- **Chose:** Adding `vercel.json` (`source: "/(.*)" -> destination: "/index.html"`) in `/frontend`, wrapping `<App />` in a dedicated `AppErrorBoundary` (`src/components/common/AppErrorBoundary.tsx`), and removing legacy `ShellPages.tsx` placeholders cleanly once all routes shipped.
+- **Rejected:** Relying on default static-file hosting rules (which 404 on deep React Router paths like `/tasks/:id`) or leaving unguarded React trees prone to blank screens on unexpected runtime errors.
+- **Why:** Ensures every bookmarked/refreshed SPA route loads reliably in production on Vercel and gives users actionable recovery controls if an unexpected render failure occurs.
