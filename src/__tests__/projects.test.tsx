@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as projectsApi from '@/api/projects';
+import * as tasksApi from '@/api/tasks';
 import * as usersApi from '@/api/users';
 import { fetchApiHealth } from '@/api/client';
 import { AppRoutes } from '@/App';
@@ -119,6 +120,7 @@ describe('Module 03 Frontend Projects & Member Management', () => {
       MEMBER_USER,
       EXTRA_USER,
     ]);
+    vi.spyOn(tasksApi, 'fetchProjectTasks').mockResolvedValue([]);
   });
 
   it('lists active/archived projects, filters by search, creates/edits, and archives/restores for managers', async () => {
