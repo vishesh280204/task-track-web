@@ -262,3 +262,19 @@ Requested a full breakdown plan for a MERN Project & Task Tracking assignment ac
 
 ### What you corrected
 - Kept existing `projects.test.tsx` isolated from unmocked HTTP requests by adding `fetchProjectTasks` default mock once `ProjectDetailPage` mounted `ProjectTasksPanel`.
+
+---
+
+## 18. Module 05 Frontend — `05_ui_assignments`
+
+### Prompt given
+> Start Module 05 Frontend
+
+### What we built
+- Created branch `05_ui_assignments` from `main` in `/frontend`.
+- Added `fetchProjectMembers` (`src/api/projects.ts`) plus `assignTaskUser`, `unassignTaskUser`, and `fetchMyTasks` (`src/api/tasks.ts`).
+- Built `TaskAssigneesCard` (`src/components/tasks/TaskAssigneesCard.tsx`, querying project members only and invalidating task, dashboard, alerts, my-tasks, and history queries on mutations) and `MyTasksPage` (`src/pages/MyTasksPage.tsx`, `/my-tasks` with status filter tabs, `Include archived projects` toggle, overdue badges, and inline `TaskStatusActions`).
+- Wired `TaskAssigneesCard` into `TaskDetailPage`, mounted `MyTasksPage` at `/my-tasks` in `src/App.tsx`, added `src/__tests__/assignments.test.tsx`, and aligned `tasks.test.tsx` / `setup.test.tsx` mocks; `typecheck`, `build`, and all 5 Vitest test files (16/16 tests) passed.
+
+### What you corrected
+- Preserved `My Assigned Tasks` page heading in `MyTasksPage` matching the Sidebar/Route contract verified by `setup.test.tsx`, and mocked `fetchProjectMembers` / `fetchMyTasks` in existing test suites cleanly.

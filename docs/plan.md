@@ -40,7 +40,8 @@ Work is split into separate backend (`/backend`, `01_api_*` branches) and fronte
 | `02_ui_auth` | 45 min | ~15 min | Done | `AuthContext`, token persistence + single-flight 401 refresh, `LoginPage`, `RegisterPage`, `ProtectedRoute`, Sidebar/Header sign-out, 9 tests passing |
 | `03_ui_projects` | 1 hr | ~15 min | Done | `ProjectsPage` (active/archived/all tabs, search), `ProjectFormModal`, `ProjectDetailPage`, manager-only actions & member roster management, 12 tests passing |
 | `04_ui_tasks` | 1.5 hr | ~15 min | Done | `ProjectTasksPanel`, `TaskFormModal` (with initial blockers), `TaskDetailPage`, server-driven `allowedTransitions` actions, same-project dependency add/remove, manager delete, 14 tests passing |
-| `05_ui_assignments` – `11_ui_polish_deploy` | ~4.5 hr | — | Pending | Scheduled next |
+| `05_ui_assignments` | 30 min | ~10 min | Done | `TaskAssigneesCard` (project-member picker & unassign), `MyTasksPage` (`/my-tasks` with status tabs, archived toggle & inline status moves), 16 tests passing |
+| `06_ui_search` – `11_ui_polish_deploy` | ~4 hr | — | Pending | Scheduled next |
 
 ## What Was Cut When Running Short
 
