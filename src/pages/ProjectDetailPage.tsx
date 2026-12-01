@@ -3,7 +3,6 @@ import {
   Archive,
   ArchiveRestore,
   ArrowLeft,
-  ListTodo,
   Pencil,
   User,
 } from 'lucide-react';
@@ -15,20 +14,13 @@ import {
   fetchProjectById,
   restoreProject,
 } from '@/api/projects';
-import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorState } from '@/components/common/ErrorState';
 import { LoadingState } from '@/components/common/LoadingState';
 import { ProjectFormModal } from '@/components/projects/ProjectFormModal';
 import { ProjectMembersCard } from '@/components/projects/ProjectMembersCard';
+import { ProjectTasksPanel } from '@/components/tasks/ProjectTasksPanel';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import { useAuth } from '@/hooks/useAuth';
 
 export function ProjectDetailPage() {
@@ -190,31 +182,7 @@ export function ProjectDetailPage() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
-                <ListTodo className="h-4 w-4 text-primary" />
-                <span>Project Tasks</span>
-              </CardTitle>
-              <CardDescription>
-                Tasks, blocking dependencies, and lifecycle state transitions for{' '}
-                {project.key}.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <EmptyState
-                title="Project tasks view coming in UI Module 04"
-                description="Creating, editing, deleting, dependency linking, and moving task statuses inside this project will be enabled next in Module 04."
-                action={
-                  <Link to="/tasks">
-                    <Button variant="outline" size="sm">
-                      Go to All Tasks
-                    </Button>
-                  </Link>
-                }
-              />
-            </CardContent>
-          </Card>
+          <ProjectTasksPanel projectId={project.id} projectKey={project.key} />
         </div>
 
         <div className="lg:col-span-1">

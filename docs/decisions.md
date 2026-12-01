@@ -115,3 +115,9 @@ Log of technical decisions made during implementation. (Entries 1–4 captured d
 - **Chose:** Building a zero-dependency accessible `Modal` (`src/components/ui/modal.tsx` with `role="dialog"`, `aria-modal="true"`, backdrop & `Escape` dismissal) and invalidating `['projects']`, `['project', id]`, `['tasks']`, `['dashboard']`, and `['alerts']` on project archive/restore and member removal mutations.
 - **Rejected:** Pull-in heavy external dialog portals before needed or only invalidating the single active `['projects', filter]` cache key.
 - **Why:** Keeps bundle size small and tests deterministic in `jsdom`, while guaranteeing that archiving a project or removing a project member (which cascades task unassignments server-side) immediately refreshes project tabs, task lists, dashboard counts, and overdue alerts.
+
+## Decision 20 — Server-Computed `allowedTransitions` Buttons & Inline Two-Step Delete Confirmation
+
+- **Chose:** Driving workflow action buttons directly from the backend's `task.allowedTransitions` array inside `TaskStatusActions` (plus explicit explanatory hint when `Move to Done` is withheld due to unfinished `blockedBy` tasks) and using an inline two-step `Delete` -> `Confirm Delete` / `Cancel` guard instead of `window.confirm`.
+- **Rejected:** Duplicating status state-machine transition rules on the frontend or invoking blocking browser `window.confirm()` dialogs.
+- **Why:** Guarantees frontend UI strictly honors Goal 4 ("interface should only offer the moves that are currently legal") without drift from server rules, gives accessible/clear feedback on unfinished blockers, and keeps deletion flows keyboard-accessible and deterministic in tests.
