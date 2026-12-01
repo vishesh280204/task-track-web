@@ -93,3 +93,26 @@ export interface PaginatedTasksResult {
   limit: number;
   totalPages: number;
 }
+
+export type BulkTaskAction = 'status' | 'assign' | 'unassign' | 'dueDate';
+
+export type BulkTasksInput =
+  | { taskIds: string[]; action: 'status'; value: TaskStatus }
+  | { taskIds: string[]; action: 'assign'; value: string }
+  | { taskIds: string[]; action: 'unassign'; value: string }
+  | { taskIds: string[]; action: 'dueDate'; value: string | null };
+
+export interface BulkTaskResultItem {
+  taskId: string;
+  success: boolean;
+  error?: string;
+}
+
+export interface BulkTaskResponse {
+  results: BulkTaskResultItem[];
+  summary: {
+    total: number;
+    succeeded: number;
+    failed: number;
+  };
+}

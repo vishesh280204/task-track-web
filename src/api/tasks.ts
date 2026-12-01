@@ -1,6 +1,13 @@
+import { AxiosError } from 'axios';
 import { apiClient } from '@/api/client';
+import {
+  parseContentDispositionFilename,
+  triggerBlobDownload,
+} from '@/lib/download';
 import { ApiSuccessResponse } from '@/types/api.types';
 import {
+  BulkTaskResponse,
+  BulkTasksInput,
   CreateTaskInput,
   ListTasksParams,
   PaginatedTasksResult,
@@ -63,6 +70,52 @@ export async function fetchTasks(
     params: buildTaskQueryParams(params),
   });
   return response.data.data;
+}
+
+export async function bulkUpdateTasks(
+  input: BulkTasksInput
+): Promise<BulkTaskResponse> {
+  const response = await apiClient.patch<ApiSuccessResponse<BulkTaskResponse>>(
+    '/tasks/bulk',
+    input
+  );
+  return response.data.data;
+}
+
+export async function exportTasksCsv(
+  params: ListTasksParams = {}
+): Promise<string> {
+  const { page: _page, limit: _limit, ...filterParams } = params;
+  try {
+    const response = await apiClient.get<Blob>('/tasks/export', {
+      params: buildTaskQueryParams(filterParams),
+      responseType: 'blob',
+    });
+
+    const headerValue = response.headers?.['content-disposition'] as
+      | string
+      | undefined;
+    const filename =
+      parseContentDispositionFilename(headerValue) ?? 'tasks-export.csv';
+
+    triggerBlobDownload(response.data, filename);
+    return filename;
+  } catch (err) {
+    if (err instanceof AxiosError && err.response?.data instanceof Blob) {
+      try {
+        const text = await err.response.data.text();
+        const parsed = JSON.parse(text) as { error?: { message?: string } };
+        if (parsed.error?.message) {
+          throw new Error(parsed.error.message);
+        }
+      } catch (parseErr) {
+        if (parseErr instanceof Error && parseErr.message) {
+          throw parseErr;
+        }
+      }
+    }
+    throw err;
+  }
 }
 
 export async function fetchProjectTasks(projectId: string): Promise<TaskDTO[]> {
