@@ -133,6 +133,7 @@ describe('Module 05 Frontend Task Assignments & My Tasks', () => {
 
     vi.spyOn(tasksApi, 'fetchTaskById').mockImplementation(async () => detail);
     vi.spyOn(tasksApi, 'fetchProjectTasks').mockResolvedValue([detail]);
+    vi.spyOn(tasksApi, 'fetchTaskHistory').mockResolvedValue([]);
     vi.spyOn(projectsApi, 'fetchProjectMembers').mockResolvedValue(PROJECT_MEMBERS);
 
     const assignSpy = vi
