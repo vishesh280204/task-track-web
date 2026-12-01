@@ -139,3 +139,9 @@ Log of technical decisions made during implementation. (Entries 1–4 captured d
 - **Chose:** Downloading `GET /api/tasks/export` through Axios (`responseType: 'blob'`) after stripping `page`/`limit` and triggering a browser object-URL download (`src/lib/download.ts`), and retaining only failed task IDs in selection after `PATCH /api/tasks/bulk` partial failures while rendering a per-task breakdown in `BulkTaskResultBanner`.
 - **Rejected:** Plain anchor `<a href="/api/tasks/export">` links (which omit Bearer JWT headers and bypass 401 token refresh) or wiping all selected tasks silently when part of a batch fails.
 - **Why:** Ensures filtered CSV exports authenticate properly and honor 401 token rotation across all active filter criteria, and gives users immediate actionable visibility and one-click retry on only the tasks that failed independent validation.
+
+## Decision 24 — Zero-Dependency Tailwind Charts & Drill-Down Links on `DashboardPage`
+
+- **Chose:** Implementing responsive, accessible Tailwind progress/bar visualizations (`DashboardKpiGrid`, `StatusBreakdownChart`, `WeeklyCompletionsChart`, `AssigneeWorkloadCard`) driven directly by `GET /api/dashboard` aggregations, with every KPI, status row, and assignee card linking straight to `/tasks?...` query parameters.
+- **Rejected:** Adding heavy `ResizeObserver`-dependent charting packages or computing metrics client-side from task lists.
+- **Why:** Keeps `vite build` output compact, renders deterministically in Vitest `jsdom` without global polyfills, handles empty/all-zero scopes safely, and connects executive metrics directly to actionable task filters.
