@@ -246,3 +246,19 @@ Requested a full breakdown plan for a MERN Project & Task Tracking assignment ac
 
 ### What you corrected
 - Scoped `projects.test.tsx` assertions cleanly with `findByLabelText` (waiting for async `fetchUsers` population) and `getAllByText` (accounting for user names appearing in both `Sidebar`/`Header` and the member list), and mocked `fetchProjects` in `auth.test.tsx` once `/projects` switched from placeholder to live query.
+
+---
+
+## 17. Module 04 Frontend — `04_ui_tasks`
+
+### Prompt given
+> Start Module 04 Frontend
+
+### What we built
+- Created branch `04_ui_tasks` from `main` in `/frontend`.
+- Added `src/types/task.types.ts`, `src/api/tasks.ts` (project tasks, create, detail, update, status transition, delete, add/remove dependencies), and `src/lib/taskUtils.ts` (transition labels, UTC date conversion, overdue check).
+- Built `TaskBadges` (`TaskStatusBadge`, `TaskPriorityBadge`), `TaskStatusActions` (renders strictly `task.allowedTransitions` + explanatory hints for blocked/unfinished-blocker `Done` states), `TaskFormModal` (create/edit, clear dueDate to `null`, initial same-project blockers), `TaskDependenciesCard`, `ProjectTasksPanel` (embedded in `ProjectDetailPage`), and `TaskDetailPage` (`/tasks/:id`).
+- Added `src/__tests__/tasks.test.tsx` and updated `projects.test.tsx` mocks; `typecheck`, `build`, and all 4 Vitest test files (14/14 tests) passed.
+
+### What you corrected
+- Kept existing `projects.test.tsx` isolated from unmocked HTTP requests by adding `fetchProjectTasks` default mock once `ProjectDetailPage` mounted `ProjectTasksPanel`.

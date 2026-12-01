@@ -39,7 +39,8 @@ Work is split into separate backend (`/backend`, `01_api_*` branches) and fronte
 | `01_ui_setup` | 30 min | ~10 min | Done | Vite + React 18 + TS, Tailwind/shadcn tokens & primitives, Axios client, Zustand drawer store, TanStack Query, `AppLayout`, Vitest (4 tests passing) |
 | `02_ui_auth` | 45 min | ~15 min | Done | `AuthContext`, token persistence + single-flight 401 refresh, `LoginPage`, `RegisterPage`, `ProtectedRoute`, Sidebar/Header sign-out, 9 tests passing |
 | `03_ui_projects` | 1 hr | ~15 min | Done | `ProjectsPage` (active/archived/all tabs, search), `ProjectFormModal`, `ProjectDetailPage`, manager-only actions & member roster management, 12 tests passing |
-| `04_ui_tasks` – `11_ui_polish_deploy` | ~6 hr | — | Pending | Scheduled next |
+| `04_ui_tasks` | 1.5 hr | ~15 min | Done | `ProjectTasksPanel`, `TaskFormModal` (with initial blockers), `TaskDetailPage`, server-driven `allowedTransitions` actions, same-project dependency add/remove, manager delete, 14 tests passing |
+| `05_ui_assignments` – `11_ui_polish_deploy` | ~4.5 hr | — | Pending | Scheduled next |
 
 ## What Was Cut When Running Short
 
