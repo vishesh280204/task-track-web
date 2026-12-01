@@ -10,6 +10,7 @@ import { ProjectDetailPage } from "@/pages/ProjectDetailPage";
 import { ProjectsPage } from "@/pages/ProjectsPage";
 import { RegisterPage } from "@/pages/RegisterPage";
 import { DashboardShellPage, PlaceholderModulePage } from "@/pages/ShellPages";
+import { TaskDetailPage } from "@/pages/TaskDetailPage";
 import { AuthTokens, PublicUser } from "@/types/auth.types";
 
 export function createAppQueryClient(): QueryClient {
@@ -52,16 +53,7 @@ export function AppRoutes({ initialUser, initialTokens }: AppRoutesProps = {}) {
                 />
               }
             />
-            <Route
-              path="/tasks/:id"
-              element={
-                <PlaceholderModulePage
-                  title="Task Detail & Timeline"
-                  description="Lifecycle transitions, blocking tasks, immutable audit history, and comments."
-                  moduleLabel="UI Module 04 / 09"
-                />
-              }
-            />
+            <Route path="/tasks/:id" element={<TaskDetailPage />} />
             <Route
               path="/my-tasks"
               element={
