@@ -43,7 +43,8 @@ Work is split into separate backend (`/backend`, `01_api_*` branches) and fronte
 | `05_ui_assignments` | 30 min | ~10 min | Done | `TaskAssigneesCard` (project-member picker & unassign), `MyTasksPage` (`/my-tasks` with status tabs, archived toggle & inline status moves), 16 tests passing |
 | `06_ui_search` | 45 min | ~10 min | Done | `TasksPage` (`/tasks`) server-side search, multi-filters (`status`, `priority`, `project`, `assignee`, `overdue`, `includeArchived`), sort, URL query sync, `Pagination`, `TaskSummaryCard`, 19 tests passing |
 | `07_ui_bulk_csv` | 45 min | ~10 min | Done | Multi-select checkboxes, `BulkTaskToolbar` (`status`/`assign`/`unassign`/`dueDate`), `BulkTaskResultBanner` partial-failure summary, authenticated Blob `Export CSV` (`GET /api/tasks/export`), 22 tests passing |
-| `08_ui_dashboard` – `11_ui_polish_deploy` | ~3 hr | — | Pending | Scheduled next |
+| `08_ui_dashboard` | 1 hr | ~10 min | Done | `DashboardPage` (`/`) with project/archived scoping, KPI drill-down cards, status distribution, 8-week UTC completions bar chart, assignee workload cards, 24 tests passing |
+| `09_ui_history` – `11_ui_polish_deploy` | ~2 hr | — | Pending | Scheduled next |
 
 ## What Was Cut When Running Short
 

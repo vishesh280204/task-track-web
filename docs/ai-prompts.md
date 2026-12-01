@@ -312,3 +312,19 @@ Requested a full breakdown plan for a MERN Project & Task Tracking assignment ac
 
 ### What you corrected
 - Added safe `URL.createObjectURL` / `URL.revokeObjectURL` descriptor stubbing + restoration in `bulkAndCsv.test.tsx` for deterministic `jsdom` CSV Blob download verification.
+
+---
+
+## 21. Module 08 Frontend — `08_ui_dashboard`
+
+### Prompt given
+> Start Module 08 Frontend
+
+### What we built
+- Created branch `08_ui_dashboard` from `main` in `/frontend`.
+- Added `src/types/dashboard.types.ts` (`DashboardStatsDTO`, `StatusBreakdown`, `AssigneeBreakdownItem`, `WeeklyCompletionPoint`, `DashboardQueryParams`) and `src/api/dashboard.ts` (`buildDashboardQueryParams`, `fetchDashboardStats`) matching `GET /api/dashboard`.
+- Built modular widgets under `src/components/dashboard/`: `DashboardKpiGrid` (Open, Overdue, Due This Week, Completed This Week with `/tasks?...` drill-down links), `StatusBreakdownChart` (stacked distribution + per-status progress links), `WeeklyCompletionsChart` (8 UTC ISO-week vertical bar chart), and `AssigneeWorkloadCard` (open/total bars, overdue badges, and zero-task member support).
+- Implemented `DashboardPage` (`src/pages/DashboardPage.tsx`) with project filter + `Include archived projects` toggle, mounted it at `/` in `src/App.tsx`, added `src/__tests__/dashboard.test.tsx`, and added default `fetchDashboardStats` mocks in `setup.test.tsx` and `auth.test.tsx` (`typecheck`, `vite build`, and all 8 Vitest test files / 24 tests passing).
+
+### What you corrected
+- Kept header CTA links cleanly labeled (`Browse Projects`, `Explore Tasks`) and seeded `/` navigation mocks in `setup.test.tsx` and `auth.test.tsx` cleanly to avoid link collisions or unmocked XHR noise.
