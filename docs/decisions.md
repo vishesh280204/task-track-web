@@ -133,3 +133,9 @@ Log of technical decisions made during implementation. (Entries 1–4 captured d
 - **Chose:** Persisting search, multi-status, multi-priority, project, assignee, overdue, archived toggle, sort, and pagination parameters in React Router `URLSearchParams` (resetting `page` to `1` on every filter, sort, or page-size change, using TanStack Query `placeholderData: keepPreviousData`), and extracting `TaskSummaryCard` with an optional `leadingSlot` shared across `MyTasksPage` and `TasksPage`.
 - **Rejected:** Filtering loaded tasks client-side in memory, keeping search filters purely in ephemeral component state, or duplicating task row markup across `MyTasksPage` and `TasksPage`.
 - **Why:** Honors Goal 6's server-side query requirement across large datasets, keeps page refreshes and deep links (e.g., `/tasks?overdue=true`) working automatically, avoids flicker during page navigation, and gives Module 07 a zero-duplication extension hook (`leadingSlot`) for bulk checkboxes.
+
+## Decision 23 — Authenticated Blob CSV Export & Failed-Only Selection Retention After Partial Bulk Updates
+
+- **Chose:** Downloading `GET /api/tasks/export` through Axios (`responseType: 'blob'`) after stripping `page`/`limit` and triggering a browser object-URL download (`src/lib/download.ts`), and retaining only failed task IDs in selection after `PATCH /api/tasks/bulk` partial failures while rendering a per-task breakdown in `BulkTaskResultBanner`.
+- **Rejected:** Plain anchor `<a href="/api/tasks/export">` links (which omit Bearer JWT headers and bypass 401 token refresh) or wiping all selected tasks silently when part of a batch fails.
+- **Why:** Ensures filtered CSV exports authenticate properly and honor 401 token rotation across all active filter criteria, and gives users immediate actionable visibility and one-click retry on only the tasks that failed independent validation.

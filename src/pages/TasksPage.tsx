@@ -1,15 +1,21 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { useMemo } from 'react';
+import { Download } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { getApiErrorMessage } from '@/api/client';
 import { fetchProjects } from '@/api/projects';
-import { fetchTasks } from '@/api/tasks';
+import { exportTasksCsv, fetchTasks } from '@/api/tasks';
 import { fetchUsers } from '@/api/users';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorState } from '@/components/common/ErrorState';
 import { LoadingState } from '@/components/common/LoadingState';
 import { PageHeader } from '@/components/common/PageHeader';
 import { Pagination } from '@/components/common/Pagination';
+import {
+  BulkTaskResultBanner,
+  BulkTaskSummaryState,
+  BulkTaskToolbar,
+} from '@/components/tasks/BulkTaskToolbar';
 import {
   DEFAULT_TASK_FILTERS,
   TaskFilterBar,
@@ -23,6 +29,7 @@ import { TASK_PRIORITIES, TASK_STATUSES } from '@/lib/taskUtils';
 import {
   ListTasksParams,
   SortOrder,
+  TaskDTO,
   TaskPriority,
   TaskSortField,
   TaskStatus,
@@ -143,6 +150,14 @@ function writeStateToSearchParams(
 
 export function TasksPage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const [selectedTasksById, setSelectedTasksById] = useState<
+    Record<string, TaskDTO>
+  >({});
+  const [bulkSummary, setBulkSummary] = useState<BulkTaskSummaryState | null>(
+    null
+  );
+  const [isExporting, setIsExporting] = useState(false);
+  const [exportError, setExportError] = useState<string | null>(null);
 
   const { filters, page, limit } = useMemo(
     () => readStateFromSearchParams(searchParams),
@@ -230,21 +245,115 @@ export function TasksPage() {
     );
   };
 
+  const selectedTasks = useMemo(
+    () => Object.values(selectedTasksById),
+    [selectedTasksById]
+  );
+
+  const allVisibleSelected =
+    tasks.length > 0 && tasks.every((task) => Boolean(selectedTasksById[task.id]));
+
+  const handleToggleTaskSelection = (task: TaskDTO) => {
+    setSelectedTasksById((prev) => {
+      if (prev[task.id]) {
+        const next = { ...prev };
+        delete next[task.id];
+        return next;
+      }
+      return { ...prev, [task.id]: task };
+    });
+  };
+
+  const handleToggleSelectAllVisible = () => {
+    setSelectedTasksById((prev) => {
+      const next = { ...prev };
+      if (allVisibleSelected) {
+        for (const task of tasks) {
+          delete next[task.id];
+        }
+      } else {
+        for (const task of tasks) {
+          next[task.id] = task;
+        }
+      }
+      return next;
+    });
+  };
+
+  const handleBulkComplete = (summaryState: BulkTaskSummaryState) => {
+    setBulkSummary(summaryState);
+    if (summaryState.response.summary.failed === 0) {
+      setSelectedTasksById({});
+      return;
+    }
+
+    const failedIds = new Set(
+      summaryState.response.results
+        .filter((item) => !item.success)
+        .map((item) => item.taskId)
+    );
+    setSelectedTasksById((prev) => {
+      const next: Record<string, TaskDTO> = {};
+      for (const [id, task] of Object.entries(prev)) {
+        if (failedIds.has(id)) {
+          next[id] = task;
+        }
+      }
+      return next;
+    });
+  };
+
+  const handleExportCsv = async () => {
+    setIsExporting(true);
+    setExportError(null);
+    try {
+      await exportTasksCsv(queryParams);
+    } catch (err) {
+      setExportError(
+        getApiErrorMessage(err, 'Failed to export tasks to CSV.')
+      );
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
   const filtersActive = hasActiveTaskFilters(filters);
 
   return (
     <div className="space-y-6">
       <PageHeader
         title="All Tasks"
-        description="Search, multi-filter, sort, and page across every task in your accessible projects."
+        description="Search, multi-filter, sort, bulk edit, and export every task across your accessible projects."
         actions={
-          <Link to="/my-tasks">
-            <Button variant="outline" size="sm">
-              View My Tasks
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={isExporting || tasksQuery.isLoading}
+              onClick={() => void handleExportCsv()}
+              className="gap-1.5"
+            >
+              <Download className="h-4 w-4" />
+              <span>{isExporting ? 'Exporting...' : 'Export CSV'}</span>
             </Button>
-          </Link>
+            <Link to="/my-tasks">
+              <Button variant="outline" size="sm">
+                View My Tasks
+              </Button>
+            </Link>
+          </div>
         }
       />
+
+      {exportError ? (
+        <div
+          role="alert"
+          className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm text-rose-700"
+        >
+          {exportError}
+        </div>
+      ) : null}
 
       <TaskFilterBar
         values={filters}
@@ -255,7 +364,19 @@ export function TasksPage() {
       />
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm text-slate-700">
+        <div className="flex flex-wrap items-center gap-3 text-sm text-slate-700">
+          {tasks.length > 0 ? (
+            <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-700">
+              <input
+                type="checkbox"
+                aria-label="Select all visible tasks"
+                checked={allVisibleSelected}
+                onChange={handleToggleSelectAllVisible}
+                className="h-4 w-4 rounded border-input text-primary"
+              />
+              <span>Select all on page</span>
+            </label>
+          ) : null}
           <Badge variant="secondary">
             {total} {total === 1 ? 'match' : 'matches'}
           </Badge>
@@ -269,6 +390,20 @@ export function TasksPage() {
           ) : null}
         </div>
       </div>
+
+      <BulkTaskToolbar
+        selectedTasks={selectedTasks}
+        users={users}
+        onClearSelection={() => setSelectedTasksById({})}
+        onBulkComplete={handleBulkComplete}
+      />
+
+      {bulkSummary ? (
+        <BulkTaskResultBanner
+          summaryState={bulkSummary}
+          onDismiss={() => setBulkSummary(null)}
+        />
+      ) : null}
 
       {tasksQuery.isLoading ? (
         <LoadingState label="Searching tasks..." />
@@ -301,7 +436,6 @@ export function TasksPage() {
         />
       ) : (
         <div className="space-y-4">
-          {/* Module 07 adds the bulk action toolbar above this list and selection checkboxes via TaskSummaryCard leadingSlot */}
           <ul className="space-y-3">
             {tasks.map((task) => (
               <TaskSummaryCard
@@ -309,6 +443,15 @@ export function TasksPage() {
                 task={task}
                 showAssignees
                 showUpdatedAt
+                leadingSlot={
+                  <input
+                    type="checkbox"
+                    aria-label={`Select task ${task.title}`}
+                    checked={Boolean(selectedTasksById[task.id])}
+                    onChange={() => handleToggleTaskSelection(task)}
+                    className="h-4 w-4 rounded border-input text-primary"
+                  />
+                }
               />
             ))}
           </ul>
