@@ -2,6 +2,8 @@ import { apiClient } from '@/api/client';
 import { ApiSuccessResponse } from '@/types/api.types';
 import {
   CreateTaskInput,
+  ListTasksParams,
+  PaginatedTasksResult,
   TaskAssigneeDTO,
   TaskDTO,
   TaskDependencyDTO,
@@ -9,6 +11,59 @@ import {
   TaskStatus,
   UpdateTaskInput,
 } from '@/types/task.types';
+
+export function buildTaskQueryParams(
+  params: ListTasksParams = {}
+): Record<string, string> {
+  const query: Record<string, string> = {};
+
+  if (params.search?.trim()) {
+    query.search = params.search.trim();
+  }
+  if (params.project) {
+    query.project = params.project;
+  }
+  if (params.status && params.status.length > 0) {
+    query.status = params.status.join(',');
+  }
+  if (params.assignee) {
+    query.assignee = params.assignee;
+  }
+  if (params.priority && params.priority.length > 0) {
+    query.priority = params.priority.join(',');
+  }
+  if (params.overdue) {
+    query.overdue = params.overdue;
+  }
+  if (params.includeArchived !== undefined) {
+    query.includeArchived = params.includeArchived ? 'true' : 'false';
+  }
+  if (params.sortBy) {
+    query.sortBy = params.sortBy;
+  }
+  if (params.sortOrder) {
+    query.sortOrder = params.sortOrder;
+  }
+  if (params.page !== undefined) {
+    query.page = String(params.page);
+  }
+  if (params.limit !== undefined) {
+    query.limit = String(params.limit);
+  }
+
+  return query;
+}
+
+export async function fetchTasks(
+  params: ListTasksParams = {}
+): Promise<PaginatedTasksResult> {
+  const response = await apiClient.get<
+    ApiSuccessResponse<PaginatedTasksResult>
+  >('/tasks', {
+    params: buildTaskQueryParams(params),
+  });
+  return response.data.data;
+}
 
 export async function fetchProjectTasks(projectId: string): Promise<TaskDTO[]> {
   const response = await apiClient.get<

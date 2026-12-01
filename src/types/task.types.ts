@@ -67,3 +67,29 @@ export interface UpdateTaskInput {
   priority?: TaskPriority;
   dueDate?: string | null;
 }
+
+export type TaskSortField = 'dueDate' | 'priority' | 'updatedAt';
+
+export type SortOrder = 'asc' | 'desc';
+
+export interface ListTasksParams {
+  search?: string;
+  project?: string;
+  status?: TaskStatus[];
+  assignee?: string;
+  priority?: TaskPriority[];
+  overdue?: 'true' | 'false';
+  includeArchived?: boolean;
+  sortBy?: TaskSortField;
+  sortOrder?: SortOrder;
+  page?: number;
+  limit?: number;
+}
+
+export interface PaginatedTasksResult {
+  tasks: TaskDTO[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
