@@ -7,7 +7,6 @@ import {
   History,
   Pencil,
   Trash2,
-  Users,
 } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -15,6 +14,7 @@ import { getApiErrorMessage } from '@/api/client';
 import { deleteTask, fetchTaskById } from '@/api/tasks';
 import { ErrorState } from '@/components/common/ErrorState';
 import { LoadingState } from '@/components/common/LoadingState';
+import { TaskAssigneesCard } from '@/components/tasks/TaskAssigneesCard';
 import {
   TaskPriorityBadge,
   TaskStatusBadge,
@@ -249,48 +249,7 @@ export function TaskDetailPage() {
         </div>
 
         <div className="lg:col-span-1">
-          <Card>
-            <CardHeader>
-              <div className="flex items-center justify-between gap-2">
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <Users className="h-4 w-4 text-primary" />
-                  <span>Assignees</span>
-                </CardTitle>
-                <Badge variant="secondary">{task.assignees.length}</Badge>
-              </div>
-              <CardDescription>
-                Only members of this project can be assigned (interactive assignment controls in UI Module 05).
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              {task.assignees.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
-                  No assignees yet.
-                </p>
-              ) : (
-                <ul className="divide-y rounded-lg border">
-                  {task.assignees.map((assignee) => (
-                    <li
-                      key={assignee.id}
-                      className="flex items-center justify-between gap-2 px-3 py-2"
-                    >
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-medium text-slate-900">
-                          {assignee.name}
-                        </p>
-                        <p className="truncate text-xs text-muted-foreground">
-                          {assignee.email}
-                        </p>
-                      </div>
-                      <Badge variant="outline" className="capitalize">
-                        {assignee.role}
-                      </Badge>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </CardContent>
-          </Card>
+          <TaskAssigneesCard task={task} />
         </div>
       </div>
 

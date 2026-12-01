@@ -121,3 +121,9 @@ Log of technical decisions made during implementation. (Entries 1–4 captured d
 - **Chose:** Driving workflow action buttons directly from the backend's `task.allowedTransitions` array inside `TaskStatusActions` (plus explicit explanatory hint when `Move to Done` is withheld due to unfinished `blockedBy` tasks) and using an inline two-step `Delete` -> `Confirm Delete` / `Cancel` guard instead of `window.confirm`.
 - **Rejected:** Duplicating status state-machine transition rules on the frontend or invoking blocking browser `window.confirm()` dialogs.
 - **Why:** Guarantees frontend UI strictly honors Goal 4 ("interface should only offer the moves that are currently legal") without drift from server rules, gives accessible/clear feedback on unfinished blockers, and keeps deletion flows keyboard-accessible and deterministic in tests.
+
+## Decision 21 — Project-Member-Scoped Assignee Picker & Direct Lifecycle Moves on `MyTasksPage`
+
+- **Chose:** Populating `TaskAssigneesCard` from `GET /api/projects/:id/members` filtered against `task.assignees` (rather than `/api/users`), invalidating `['task', id]`, `['project-tasks', projectId]`, `['tasks']`, `['my-tasks']`, `['dashboard']`, `['alerts']`, and `['task-history', id]` on assign/unassign, and embedding compact `TaskStatusActions` plus an `Include archived projects` toggle on `MyTasksPage`.
+- **Rejected:** Listing all workspace users in the task assignee dropdown and relying solely on server `400` errors, or requiring users to open each task detail page from `My Tasks` just to transition status.
+- **Why:** Enforces Goal 5 cleanly in the UI before submission while preserving server validation, keeps cross-project caches synchronized automatically, and lets users triage their own assigned tasks directly from `/my-tasks`.

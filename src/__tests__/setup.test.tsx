@@ -5,6 +5,7 @@ import { AxiosError, AxiosHeaders } from 'axios';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as projectsApi from '@/api/projects';
+import * as tasksApi from '@/api/tasks';
 import {
   apiClient,
   getApiErrorMessage,
@@ -65,6 +66,7 @@ describe('Module 01 Frontend Setup & Layout Shell', () => {
     useUiStore.setState({ sidebarOpen: false });
     registerAccessTokenProvider(() => null);
     vi.spyOn(projectsApi, 'fetchProjects').mockResolvedValue([]);
+    vi.spyOn(tasksApi, 'fetchMyTasks').mockResolvedValue([]);
   });
 
   it('merges Tailwind class names cleanly via cn()', () => {

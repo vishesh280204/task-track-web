@@ -130,6 +130,9 @@ describe('Module 04 Frontend Tasks, Lifecycle Transitions & Dependencies', () =>
       timestamp: '2026-11-29T00:00:00.000Z',
     });
     vi.spyOn(projectsApi, 'fetchProjectById').mockResolvedValue(PROJECT_DETAIL);
+    vi.spyOn(projectsApi, 'fetchProjectMembers').mockResolvedValue(
+      PROJECT_DETAIL.members
+    );
     vi.spyOn(usersApi, 'fetchUsers').mockResolvedValue([MANAGER_USER, MEMBER_USER]);
   });
 

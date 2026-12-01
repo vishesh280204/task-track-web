@@ -5,6 +5,7 @@ import { PublicOnlyRoute } from "@/components/auth/PublicOnlyRoute";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { LoginPage } from "@/pages/LoginPage";
+import { MyTasksPage } from "@/pages/MyTasksPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { ProjectDetailPage } from "@/pages/ProjectDetailPage";
 import { ProjectsPage } from "@/pages/ProjectsPage";
@@ -54,16 +55,7 @@ export function AppRoutes({ initialUser, initialTokens }: AppRoutesProps = {}) {
               }
             />
             <Route path="/tasks/:id" element={<TaskDetailPage />} />
-            <Route
-              path="/my-tasks"
-              element={
-                <PlaceholderModulePage
-                  title="My Assigned Tasks"
-                  description="Cross-project view of tasks currently assigned to you."
-                  moduleLabel="UI Module 05"
-                />
-              }
-            />
+            <Route path="/my-tasks" element={<MyTasksPage />} />
             <Route
               path="/alerts"
               element={
