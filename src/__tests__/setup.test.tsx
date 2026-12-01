@@ -6,6 +6,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as projectsApi from '@/api/projects';
 import * as tasksApi from '@/api/tasks';
+import * as usersApi from '@/api/users';
 import {
   apiClient,
   getApiErrorMessage,
@@ -67,6 +68,14 @@ describe('Module 01 Frontend Setup & Layout Shell', () => {
     registerAccessTokenProvider(() => null);
     vi.spyOn(projectsApi, 'fetchProjects').mockResolvedValue([]);
     vi.spyOn(tasksApi, 'fetchMyTasks').mockResolvedValue([]);
+    vi.spyOn(tasksApi, 'fetchTasks').mockResolvedValue({
+      tasks: [],
+      total: 0,
+      page: 1,
+      limit: 20,
+      totalPages: 0,
+    });
+    vi.spyOn(usersApi, 'fetchUsers').mockResolvedValue([]);
   });
 
   it('merges Tailwind class names cleanly via cn()', () => {

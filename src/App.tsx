@@ -12,6 +12,7 @@ import { ProjectsPage } from "@/pages/ProjectsPage";
 import { RegisterPage } from "@/pages/RegisterPage";
 import { DashboardShellPage, PlaceholderModulePage } from "@/pages/ShellPages";
 import { TaskDetailPage } from "@/pages/TaskDetailPage";
+import { TasksPage } from "@/pages/TasksPage";
 import { AuthTokens, PublicUser } from "@/types/auth.types";
 
 export function createAppQueryClient(): QueryClient {
@@ -44,16 +45,7 @@ export function AppRoutes({ initialUser, initialTokens }: AppRoutesProps = {}) {
             <Route path="/" element={<DashboardShellPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/projects/:id" element={<ProjectDetailPage />} />
-            <Route
-              path="/tasks"
-              element={
-                <PlaceholderModulePage
-                  title="All Tasks"
-                  description="Global server-side search, multi-filter, sort, bulk actions, and CSV export."
-                  moduleLabel="UI Module 06 / 07"
-                />
-              }
-            />
+            <Route path="/tasks" element={<TasksPage />} />
             <Route path="/tasks/:id" element={<TaskDetailPage />} />
             <Route path="/my-tasks" element={<MyTasksPage />} />
             <Route

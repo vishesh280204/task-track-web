@@ -278,3 +278,20 @@ Requested a full breakdown plan for a MERN Project & Task Tracking assignment ac
 
 ### What you corrected
 - Preserved `My Assigned Tasks` page heading in `MyTasksPage` matching the Sidebar/Route contract verified by `setup.test.tsx`, and mocked `fetchProjectMembers` / `fetchMyTasks` in existing test suites cleanly.
+
+---
+
+## 19. Module 06 Frontend — `06_ui_search`
+
+### Prompt given
+> Start Module 06 Frontend
+
+### What we built
+- Created branch `06_ui_search` from `main` in `/frontend`.
+- Extended `src/types/task.types.ts` (`TaskSortField`, `SortOrder`, `ListTasksParams`, `PaginatedTasksResult`) and `src/api/tasks.ts` (`buildTaskQueryParams`, `fetchTasks`) matching `GET /api/tasks`.
+- Built `src/components/common/Pagination.tsx` (match range/total display, rows-per-page selector, Previous/Next navigation) and `src/components/tasks/TaskFilterBar.tsx` (debounced/submittable search, Project/Assignee/Overdue/Sort selectors, multi-select Status & Priority pill groups, `Include archived projects` toggle, and Reset Filters).
+- Extracted reusable `src/components/tasks/TaskSummaryCard.tsx` (shared by `MyTasksPage` and `TasksPage`, with `leadingSlot` ready for Module 07 bulk selection), implemented `src/pages/TasksPage.tsx` with `URLSearchParams` sync, `keepPreviousData`, and `page=1` reset on filter/sort changes, and mounted it at `/tasks` in `src/App.tsx`.
+- Updated `setup.test.tsx` navigation mocks and added `src/__tests__/taskSearch.test.tsx`; `typecheck`, `build`, and all 6 Vitest test files (19/19 tests) passed.
+
+### What you corrected
+- Renamed the cross-navigation button in `TasksPage`'s header to `View My Tasks` so `/tasks` never exposes two links named `My Tasks` (which collided with the sidebar link assertion in `setup.test.tsx`).
