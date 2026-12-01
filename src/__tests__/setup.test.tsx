@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { AxiosError, AxiosHeaders } from 'axios';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import * as dashboardApi from '@/api/dashboard';
 import * as projectsApi from '@/api/projects';
 import * as tasksApi from '@/api/tasks';
 import * as usersApi from '@/api/users';
@@ -66,6 +67,21 @@ describe('Module 01 Frontend Setup & Layout Shell', () => {
   beforeEach(() => {
     useUiStore.setState({ sidebarOpen: false });
     registerAccessTokenProvider(() => null);
+    vi.spyOn(dashboardApi, 'fetchDashboardStats').mockResolvedValue({
+      openTasks: 0,
+      overdueTasks: 0,
+      dueThisWeek: 0,
+      completedThisWeek: 0,
+      byStatus: {
+        Backlog: 0,
+        InProgress: 0,
+        InReview: 0,
+        Done: 0,
+        Blocked: 0,
+      },
+      byAssignee: [],
+      weeklyCompletions: [],
+    });
     vi.spyOn(projectsApi, 'fetchProjects').mockResolvedValue([]);
     vi.spyOn(tasksApi, 'fetchMyTasks').mockResolvedValue([]);
     vi.spyOn(tasksApi, 'fetchTasks').mockResolvedValue({

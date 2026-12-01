@@ -5,6 +5,7 @@ import { AxiosHeaders, AxiosResponse } from 'axios';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as authApi from '@/api/auth';
+import * as dashboardApi from '@/api/dashboard';
 import * as projectsApi from '@/api/projects';
 import {
   apiClient,
@@ -77,6 +78,21 @@ describe('Module 02 Frontend Authentication & Protected Routes', () => {
       environment: 'test',
       database: { status: 'connected' },
       timestamp: '2026-11-29T00:00:00.000Z',
+    });
+    vi.spyOn(dashboardApi, 'fetchDashboardStats').mockResolvedValue({
+      openTasks: 0,
+      overdueTasks: 0,
+      dueThisWeek: 0,
+      completedThisWeek: 0,
+      byStatus: {
+        Backlog: 0,
+        InProgress: 0,
+        InReview: 0,
+        Done: 0,
+        Blocked: 0,
+      },
+      byAssignee: [],
+      weeklyCompletions: [],
     });
     vi.spyOn(projectsApi, 'fetchProjects').mockResolvedValue([]);
     registerAccessTokenProvider(null);
