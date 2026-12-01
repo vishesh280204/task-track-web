@@ -344,3 +344,20 @@ Requested a full breakdown plan for a MERN Project & Task Tracking assignment ac
 
 ### What you corrected
 - Kept existing `TaskDetailPage` suites isolated by mocking `fetchTaskHistory` in `tasks.test.tsx` and `assignments.test.tsx`.
+
+---
+
+## 23. Module 10 Frontend — `10_ui_alerts`
+
+### Prompt given
+> Start Module 10 Frontend
+
+### What we built
+- Created branch `10_ui_alerts` from `main` in `/frontend`.
+- Added `src/types/alert.types.ts` (`AlertTaskSummary`, `AlertDTO`, `AlertListResponse`, `AlertCountResponse`) and `src/api/alerts.ts` (`fetchAlerts`, `fetchAlertsCount`, `dismissAlert`).
+- Wired live `fetchAlertsCount` querying into `AppLayout` (`src/components/layout/AppLayout.tsx`, key `['alerts', 'count']`) driving both `Sidebar` and `Header` overdue badge indicators.
+- Built `AlertsPage` (`src/pages/AlertsPage.tsx`, key `['alerts', 'list']`) showing active overdue alerts with project badge, status/priority/overdue badges, due date metadata, `Open Task`, `Dismiss` (`PATCH /api/alerts/:id/dismiss`), and `Refresh` trigger, and mounted it at `/alerts` in `src/App.tsx`.
+- Added `src/__tests__/alerts.test.tsx` and added `fetchAlertsCount` (plus `fetchAlerts` in `setup.test.tsx`) default mocks across existing `AppLayout`-rendered tests (`typecheck`, `vite build`, and all 10 Vitest test files / 28 tests passing).
+
+### What you corrected
+- Separated `['alerts', 'list']` and `['alerts', 'count']` cache keys while preserving `['alerts']` prefix invalidation so task mutations and alert dismissals refresh both the notification badge and alerts list without type collisions.
