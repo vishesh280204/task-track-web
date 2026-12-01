@@ -127,3 +127,9 @@ Log of technical decisions made during implementation. (Entries 1–4 captured d
 - **Chose:** Populating `TaskAssigneesCard` from `GET /api/projects/:id/members` filtered against `task.assignees` (rather than `/api/users`), invalidating `['task', id]`, `['project-tasks', projectId]`, `['tasks']`, `['my-tasks']`, `['dashboard']`, `['alerts']`, and `['task-history', id]` on assign/unassign, and embedding compact `TaskStatusActions` plus an `Include archived projects` toggle on `MyTasksPage`.
 - **Rejected:** Listing all workspace users in the task assignee dropdown and relying solely on server `400` errors, or requiring users to open each task detail page from `My Tasks` just to transition status.
 - **Why:** Enforces Goal 5 cleanly in the UI before submission while preserving server validation, keeps cross-project caches synchronized automatically, and lets users triage their own assigned tasks directly from `/my-tasks`.
+
+## Decision 22 — URL-Synced Server Filter State & Shared `TaskSummaryCard` on `/tasks`
+
+- **Chose:** Persisting search, multi-status, multi-priority, project, assignee, overdue, archived toggle, sort, and pagination parameters in React Router `URLSearchParams` (resetting `page` to `1` on every filter, sort, or page-size change, using TanStack Query `placeholderData: keepPreviousData`), and extracting `TaskSummaryCard` with an optional `leadingSlot` shared across `MyTasksPage` and `TasksPage`.
+- **Rejected:** Filtering loaded tasks client-side in memory, keeping search filters purely in ephemeral component state, or duplicating task row markup across `MyTasksPage` and `TasksPage`.
+- **Why:** Honors Goal 6's server-side query requirement across large datasets, keeps page refreshes and deep links (e.g., `/tasks?overdue=true`) working automatically, avoids flicker during page navigation, and gives Module 07 a zero-duplication extension hook (`leadingSlot`) for bulk checkboxes.

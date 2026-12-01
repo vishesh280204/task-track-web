@@ -41,7 +41,8 @@ Work is split into separate backend (`/backend`, `01_api_*` branches) and fronte
 | `03_ui_projects` | 1 hr | ~15 min | Done | `ProjectsPage` (active/archived/all tabs, search), `ProjectFormModal`, `ProjectDetailPage`, manager-only actions & member roster management, 12 tests passing |
 | `04_ui_tasks` | 1.5 hr | ~15 min | Done | `ProjectTasksPanel`, `TaskFormModal` (with initial blockers), `TaskDetailPage`, server-driven `allowedTransitions` actions, same-project dependency add/remove, manager delete, 14 tests passing |
 | `05_ui_assignments` | 30 min | ~10 min | Done | `TaskAssigneesCard` (project-member picker & unassign), `MyTasksPage` (`/my-tasks` with status tabs, archived toggle & inline status moves), 16 tests passing |
-| `06_ui_search` – `11_ui_polish_deploy` | ~4 hr | — | Pending | Scheduled next |
+| `06_ui_search` | 45 min | ~10 min | Done | `TasksPage` (`/tasks`) server-side search, multi-filters (`status`, `priority`, `project`, `assignee`, `overdue`, `includeArchived`), sort, URL query sync, `Pagination`, `TaskSummaryCard`, 19 tests passing |
+| `07_ui_bulk_csv` – `11_ui_polish_deploy` | ~3.5 hr | — | Pending | Scheduled next |
 
 ## What Was Cut When Running Short
 
