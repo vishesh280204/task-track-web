@@ -67,6 +67,15 @@ export async function restoreProject(projectId: string): Promise<ProjectDTO> {
   return response.data.data.project;
 }
 
+export async function fetchProjectMembers(
+  projectId: string
+): Promise<ProjectMemberDTO[]> {
+  const response = await apiClient.get<
+    ApiSuccessResponse<{ members: ProjectMemberDTO[] }>
+  >(`/projects/${projectId}/members`);
+  return response.data.data.members;
+}
+
 export async function addProjectMember(
   projectId: string,
   userId: string

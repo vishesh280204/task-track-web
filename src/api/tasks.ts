@@ -2,6 +2,7 @@ import { apiClient } from '@/api/client';
 import { ApiSuccessResponse } from '@/types/api.types';
 import {
   CreateTaskInput,
+  TaskAssigneeDTO,
   TaskDTO,
   TaskDependencyDTO,
   TaskDetailDTO,
@@ -75,4 +76,35 @@ export async function removeTaskDependency(
   blockerId: string
 ): Promise<void> {
   await apiClient.delete(`/tasks/${taskId}/dependencies/${blockerId}`);
+}
+
+export async function assignTaskUser(
+  taskId: string,
+  userId: string
+): Promise<TaskAssigneeDTO> {
+  const response = await apiClient.post<
+    ApiSuccessResponse<{ assignee: TaskAssigneeDTO }>
+  >(`/tasks/${taskId}/assignees`, { userId });
+  return response.data.data.assignee;
+}
+
+export async function unassignTaskUser(
+  taskId: string,
+  userId: string
+): Promise<void> {
+  await apiClient.delete(`/tasks/${taskId}/assignees/${userId}`);
+}
+
+export async function fetchMyTasks(
+  includeArchived = false
+): Promise<TaskDTO[]> {
+  const params: Record<string, string> = {};
+  if (includeArchived) {
+    params.includeArchived = 'true';
+  }
+
+  const response = await apiClient.get<
+    ApiSuccessResponse<{ tasks: TaskDTO[] }>
+  >('/users/me/tasks', { params });
+  return response.data.data.tasks;
 }
