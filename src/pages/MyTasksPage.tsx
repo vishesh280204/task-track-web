@@ -1,5 +1,4 @@
 import { useQuery } from '@tanstack/react-query';
-import { AlertCircle, Calendar, FolderKanban, Lock } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getApiErrorMessage } from '@/api/client';
@@ -8,19 +7,9 @@ import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorState } from '@/components/common/ErrorState';
 import { LoadingState } from '@/components/common/LoadingState';
 import { PageHeader } from '@/components/common/PageHeader';
-import {
-  TaskPriorityBadge,
-  TaskStatusBadge,
-} from '@/components/tasks/TaskBadges';
-import { TaskStatusActions } from '@/components/tasks/TaskStatusActions';
-import { Badge } from '@/components/ui/badge';
+import { TaskSummaryCard } from '@/components/tasks/TaskSummaryCard';
 import { Button } from '@/components/ui/button';
-import {
-  TASK_STATUSES,
-  TASK_STATUS_LABELS,
-  formatDisplayDate,
-  isTaskOverdue,
-} from '@/lib/taskUtils';
+import { TASK_STATUSES, TASK_STATUS_LABELS } from '@/lib/taskUtils';
 import { cn } from '@/lib/utils';
 import { TaskStatus } from '@/types/task.types';
 
@@ -124,91 +113,9 @@ export function MyTasksPage() {
         />
       ) : (
         <ul className="space-y-3">
-          {filteredTasks.map((task) => {
-            const overdue = isTaskOverdue(task);
-            const unfinishedBlockers = task.blockedBy.filter(
-              (b) => b.status !== 'Done'
-            ).length;
-
-            return (
-              <li
-                key={task.id}
-                className="rounded-xl border bg-card p-4 shadow-xs transition-shadow hover:shadow-sm"
-              >
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="min-w-0 space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      {task.project ? (
-                        <Link
-                          to={`/projects/${task.project.id}`}
-                          className="inline-flex items-center gap-1 rounded-md border bg-secondary px-2 py-0.5 font-mono text-xs font-semibold text-slate-800 hover:bg-accent"
-                        >
-                          <FolderKanban className="h-3 w-3" />
-                          <span>{task.project.key}</span>
-                        </Link>
-                      ) : null}
-                      {task.project?.archived ? (
-                        <Badge variant="warning">Archived Project</Badge>
-                      ) : null}
-                      <TaskStatusBadge status={task.status} />
-                      <TaskPriorityBadge priority={task.priority} />
-                      {overdue ? (
-                        <Badge variant="danger" className="gap-1">
-                          <AlertCircle className="h-3 w-3" />
-                          <span>Overdue</span>
-                        </Badge>
-                      ) : null}
-                    </div>
-
-                    <Link
-                      to={`/tasks/${task.id}`}
-                      className="block text-base font-semibold text-slate-900 hover:text-primary hover:underline"
-                    >
-                      {task.title}
-                    </Link>
-
-                    {task.description ? (
-                      <p className="line-clamp-2 text-sm text-muted-foreground">
-                        {task.description}
-                      </p>
-                    ) : null}
-
-                    <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-muted-foreground">
-                      <span className="inline-flex items-center gap-1">
-                        <Calendar className="h-3.5 w-3.5" />
-                        <span>{formatDisplayDate(task.dueDate)}</span>
-                      </span>
-                      {task.blockedBy.length > 0 ? (
-                        <span className="inline-flex items-center gap-1">
-                          <Lock className="h-3.5 w-3.5" />
-                          <span>
-                            Blocked by {task.blockedBy.length}
-                            {unfinishedBlockers > 0
-                              ? ` (${unfinishedBlockers} open)`
-                              : ' (all done)'}
-                          </span>
-                        </span>
-                      ) : null}
-                    </div>
-                  </div>
-
-                  <div className="shrink-0">
-                    <Link to={`/tasks/${task.id}`}>
-                      <Button variant="outline" size="sm">
-                        Open Detail
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
-
-                {task.allowedTransitions.length > 0 ? (
-                  <div className="mt-3 border-t pt-3">
-                    <TaskStatusActions task={task} compact />
-                  </div>
-                ) : null}
-              </li>
-            );
-          })}
+          {filteredTasks.map((task) => (
+            <TaskSummaryCard key={task.id} task={task} />
+          ))}
         </ul>
       )}
     </div>
