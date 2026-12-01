@@ -145,3 +145,9 @@ Log of technical decisions made during implementation. (Entries 1–4 captured d
 - **Chose:** Implementing responsive, accessible Tailwind progress/bar visualizations (`DashboardKpiGrid`, `StatusBreakdownChart`, `WeeklyCompletionsChart`, `AssigneeWorkloadCard`) driven directly by `GET /api/dashboard` aggregations, with every KPI, status row, and assignee card linking straight to `/tasks?...` query parameters.
 - **Rejected:** Adding heavy `ResizeObserver`-dependent charting packages or computing metrics client-side from task lists.
 - **Why:** Keeps `vite build` output compact, renders deterministically in Vitest `jsdom` without global polyfills, handles empty/all-zero scopes safely, and connects executive metrics directly to actionable task filters.
+
+## Decision 25 — Append-Only Timeline Formatting & Automatic Mutation Invalidation for Task History
+
+- **Chose:** Keeping `TaskHistoryCard` strictly read/append-only (no edit or delete controls rendered on any history entry or comment) while mapping all backend `HistoryAction` / `field_change` shapes cleanly via `describeHistoryEntry`, offering client-side `All`/`Changes`/`Comments` filter pills, and relying on `['task-history', taskId]` invalidations already wired into status, field edit, blocker, assignee, and bulk mutations.
+- **Rejected:** Hiding system field changes behind raw JSON dumps or requiring manual page refreshes after edits/transitions on `TaskDetailPage`.
+- **Why:** Directly fulfills Goal 9's immutability guarantee in the UI, presents clear human-readable audit trails across every task lifecycle event, and reflects live changes immediately after any mutation on `TaskDetailPage`.

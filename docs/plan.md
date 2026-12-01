@@ -44,7 +44,8 @@ Work is split into separate backend (`/backend`, `01_api_*` branches) and fronte
 | `06_ui_search` | 45 min | ~10 min | Done | `TasksPage` (`/tasks`) server-side search, multi-filters (`status`, `priority`, `project`, `assignee`, `overdue`, `includeArchived`), sort, URL query sync, `Pagination`, `TaskSummaryCard`, 19 tests passing |
 | `07_ui_bulk_csv` | 45 min | ~10 min | Done | Multi-select checkboxes, `BulkTaskToolbar` (`status`/`assign`/`unassign`/`dueDate`), `BulkTaskResultBanner` partial-failure summary, authenticated Blob `Export CSV` (`GET /api/tasks/export`), 22 tests passing |
 | `08_ui_dashboard` | 1 hr | ~10 min | Done | `DashboardPage` (`/`) with project/archived scoping, KPI drill-down cards, status distribution, 8-week UTC completions bar chart, assignee workload cards, 24 tests passing |
-| `09_ui_history` – `11_ui_polish_deploy` | ~2 hr | — | Pending | Scheduled next |
+| `09_ui_history` | 45 min | ~10 min | Done | `TaskHistoryCard` (`/tasks/:id`) immutable timeline (`created`, `status_change`, `field_change`, `assigned`, `unassigned`, `comment`), filter pills, comment composer, 26 tests passing |
+| `10_ui_alerts` – `11_ui_polish_deploy` | ~1.5 hr | — | Pending | Scheduled next |
 
 ## What Was Cut When Running Short
 

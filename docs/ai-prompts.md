@@ -328,3 +328,19 @@ Requested a full breakdown plan for a MERN Project & Task Tracking assignment ac
 
 ### What you corrected
 - Kept header CTA links cleanly labeled (`Browse Projects`, `Explore Tasks`) and seeded `/` navigation mocks in `setup.test.tsx` and `auth.test.tsx` cleanly to avoid link collisions or unmocked XHR noise.
+
+---
+
+## 22. Module 09 Frontend — `09_ui_history`
+
+### Prompt given
+> Start Module 09 Frontend
+
+### What we built
+- Created branch `09_ui_history` from `main` in `/frontend`.
+- Added `src/types/history.types.ts` (`HistoryAction`, `HistoryUserSnapshot`, `HistoryBlockerSnapshot`, `HistoryEntryDTO`) and `fetchTaskHistory` / `addTaskComment` helpers in `src/api/tasks.ts`.
+- Built `TaskHistoryCard` (`src/components/tasks/TaskHistoryCard.tsx`) with `describeHistoryEntry` human-readable diff formatting across all backend event types (`created`, `status_change`, `field_change`, `assigned`, `unassigned`, `comment`), chronological timeline UI with zero edit/delete actions, `All`/`Changes`/`Comments` filter pills, and validated comment form (`<= 2000` chars).
+- Mounted `<TaskHistoryCard taskId={task.id} />` in `TaskDetailPage` (`src/pages/TaskDetailPage.tsx`), added `src/__tests__/history.test.tsx`, and added default `fetchTaskHistory` mocks to `tasks.test.tsx` and `assignments.test.tsx` (`typecheck`, `vite build`, and all 9 Vitest test files / 26 tests passing).
+
+### What you corrected
+- Kept existing `TaskDetailPage` suites isolated by mocking `fetchTaskHistory` in `tasks.test.tsx` and `assignments.test.tsx`.
