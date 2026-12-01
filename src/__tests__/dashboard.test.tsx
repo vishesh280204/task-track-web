@@ -3,6 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import * as alertsApi from '@/api/alerts';
 import * as dashboardApi from '@/api/dashboard';
 import * as projectsApi from '@/api/projects';
 import { fetchApiHealth } from '@/api/client';
@@ -140,6 +141,7 @@ describe('Module 08 Frontend Dashboard & Charts', () => {
       database: { status: 'connected' },
       timestamp: '2026-11-29T00:00:00.000Z',
     });
+    vi.spyOn(alertsApi, 'fetchAlertsCount').mockResolvedValue(0);
   });
 
   it('renders KPI cards, status distribution, 8-week trend, assignee workload, and drill-down filters', async () => {
