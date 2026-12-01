@@ -46,7 +46,7 @@ Work is split into separate backend (`/backend`, `01_api_*` branches) and fronte
 | `08_ui_dashboard` | 1 hr | ~10 min | Done | `DashboardPage` (`/`) with project/archived scoping, KPI drill-down cards, status distribution, 8-week UTC completions bar chart, assignee workload cards, 24 tests passing |
 | `09_ui_history` | 45 min | ~10 min | Done | `TaskHistoryCard` (`/tasks/:id`) immutable timeline (`created`, `status_change`, `field_change`, `assigned`, `unassigned`, `comment`), filter pills, comment composer, 26 tests passing |
 | `10_ui_alerts` | 45 min | ~10 min | Done | Live `Sidebar`/`Header` alert count badge via `AppLayout`, `AlertsPage` (`/alerts`) active overdue feed, dismiss & cache sync, 28 tests passing |
-| `11_ui_polish_deploy` | ~1 hr | — | Pending | Scheduled next |
+| `11_ui_polish_deploy` | 1 hr | ~10 min | Done | `vercel.json` SPA rewrite, `AppErrorBoundary`, removed dead `ShellPages.tsx`, finalized READMEs/`docs/*`/`SUBMISSION.md`, 29 FE + 100 BE tests passing |
 
 ## What Was Cut When Running Short
 
