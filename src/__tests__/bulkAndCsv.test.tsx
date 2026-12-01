@@ -3,6 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import * as alertsApi from '@/api/alerts';
 import * as projectsApi from '@/api/projects';
 import * as tasksApi from '@/api/tasks';
 import * as usersApi from '@/api/users';
@@ -126,6 +127,7 @@ describe('Module 07 Frontend Bulk Operations & CSV Export', () => {
       database: { status: 'connected' },
       timestamp: '2026-11-29T00:00:00.000Z',
     });
+    vi.spyOn(alertsApi, 'fetchAlertsCount').mockResolvedValue(0);
     vi.spyOn(projectsApi, 'fetchProjects').mockResolvedValue([ACTIVE_PROJECT]);
     vi.spyOn(usersApi, 'fetchUsers').mockResolvedValue([
       MANAGER_USER,

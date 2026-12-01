@@ -4,6 +4,7 @@ import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { PublicOnlyRoute } from "@/components/auth/PublicOnlyRoute";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { AlertsPage } from "@/pages/AlertsPage";
 import { DashboardPage } from "@/pages/DashboardPage";
 import { LoginPage } from "@/pages/LoginPage";
 import { MyTasksPage } from "@/pages/MyTasksPage";
@@ -11,7 +12,6 @@ import { NotFoundPage } from "@/pages/NotFoundPage";
 import { ProjectDetailPage } from "@/pages/ProjectDetailPage";
 import { ProjectsPage } from "@/pages/ProjectsPage";
 import { RegisterPage } from "@/pages/RegisterPage";
-import { PlaceholderModulePage } from "@/pages/ShellPages";
 import { TaskDetailPage } from "@/pages/TaskDetailPage";
 import { TasksPage } from "@/pages/TasksPage";
 import { AuthTokens, PublicUser } from "@/types/auth.types";
@@ -49,16 +49,7 @@ export function AppRoutes({ initialUser, initialTokens }: AppRoutesProps = {}) {
             <Route path="/tasks" element={<TasksPage />} />
             <Route path="/tasks/:id" element={<TaskDetailPage />} />
             <Route path="/my-tasks" element={<MyTasksPage />} />
-            <Route
-              path="/alerts"
-              element={
-                <PlaceholderModulePage
-                  title="Overdue Alerts"
-                  description="Active overdue deliverables with dismissal and due-date re-triggering."
-                  moduleLabel="UI Module 10"
-                />
-              }
-            />
+            <Route path="/alerts" element={<AlertsPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Route>

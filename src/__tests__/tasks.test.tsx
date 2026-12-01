@@ -3,6 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import * as alertsApi from '@/api/alerts';
 import * as projectsApi from '@/api/projects';
 import * as tasksApi from '@/api/tasks';
 import * as usersApi from '@/api/users';
@@ -129,6 +130,7 @@ describe('Module 04 Frontend Tasks, Lifecycle Transitions & Dependencies', () =>
       database: { status: 'connected' },
       timestamp: '2026-11-29T00:00:00.000Z',
     });
+    vi.spyOn(alertsApi, 'fetchAlertsCount').mockResolvedValue(0);
     vi.spyOn(projectsApi, 'fetchProjectById').mockResolvedValue(PROJECT_DETAIL);
     vi.spyOn(projectsApi, 'fetchProjectMembers').mockResolvedValue(
       PROJECT_DETAIL.members

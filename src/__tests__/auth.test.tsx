@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { AxiosHeaders, AxiosResponse } from 'axios';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import * as alertsApi from '@/api/alerts';
 import * as authApi from '@/api/auth';
 import * as dashboardApi from '@/api/dashboard';
 import * as projectsApi from '@/api/projects';
@@ -79,6 +80,7 @@ describe('Module 02 Frontend Authentication & Protected Routes', () => {
       database: { status: 'connected' },
       timestamp: '2026-11-29T00:00:00.000Z',
     });
+    vi.spyOn(alertsApi, 'fetchAlertsCount').mockResolvedValue(0);
     vi.spyOn(dashboardApi, 'fetchDashboardStats').mockResolvedValue({
       openTasks: 0,
       overdueTasks: 0,

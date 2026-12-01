@@ -151,3 +151,9 @@ Log of technical decisions made during implementation. (Entries 1–4 captured d
 - **Chose:** Keeping `TaskHistoryCard` strictly read/append-only (no edit or delete controls rendered on any history entry or comment) while mapping all backend `HistoryAction` / `field_change` shapes cleanly via `describeHistoryEntry`, offering client-side `All`/`Changes`/`Comments` filter pills, and relying on `['task-history', taskId]` invalidations already wired into status, field edit, blocker, assignee, and bulk mutations.
 - **Rejected:** Hiding system field changes behind raw JSON dumps or requiring manual page refreshes after edits/transitions on `TaskDetailPage`.
 - **Why:** Directly fulfills Goal 9's immutability guarantee in the UI, presents clear human-readable audit trails across every task lifecycle event, and reflects live changes immediately after any mutation on `TaskDetailPage`.
+
+## Decision 26 — Separate `['alerts', 'list']` / `['alerts', 'count']` Query Keys with Prefix Invalidation
+
+- **Chose:** Querying `['alerts', 'count']` from `AppLayout` (`fetchAlertsCount`) to feed both `Sidebar` and `Header` badges, and `['alerts', 'list']` from `AlertsPage` (`fetchAlerts`), while invalidating the shared `['alerts']` prefix on alert dismissal and across task/project/assignee mutations.
+- **Rejected:** Storing both the `number` count and `AlertListResponse` object under the exact same `['alerts']` key, or polling aggressively with short `setInterval` timers.
+- **Why:** Prevents mismatched cache shape reads between count badges and the alerts page, keeps every task completion, due-date update, unassignment, and dismissal instantaneously in sync across the shell and alerts view via TanStack Query prefix invalidation, and avoids noisy timer side effects in unit tests.
