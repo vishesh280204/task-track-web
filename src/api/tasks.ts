@@ -5,6 +5,7 @@ import {
   triggerBlobDownload,
 } from '@/lib/download';
 import { ApiSuccessResponse } from '@/types/api.types';
+import { HistoryEntryDTO } from '@/types/history.types';
 import {
   BulkTaskResponse,
   BulkTasksInput,
@@ -215,4 +216,23 @@ export async function fetchMyTasks(
     ApiSuccessResponse<{ tasks: TaskDTO[] }>
   >('/users/me/tasks', { params });
   return response.data.data.tasks;
+}
+
+export async function fetchTaskHistory(
+  taskId: string
+): Promise<HistoryEntryDTO[]> {
+  const response = await apiClient.get<
+    ApiSuccessResponse<{ history: HistoryEntryDTO[] }>
+  >(`/tasks/${taskId}/history`);
+  return response.data.data.history;
+}
+
+export async function addTaskComment(
+  taskId: string,
+  comment: string
+): Promise<HistoryEntryDTO> {
+  const response = await apiClient.post<
+    ApiSuccessResponse<{ entry: HistoryEntryDTO }>
+  >(`/tasks/${taskId}/comments`, { comment });
+  return response.data.data.entry;
 }
