@@ -134,6 +134,7 @@ describe('Module 04 Frontend Tasks, Lifecycle Transitions & Dependencies', () =>
       PROJECT_DETAIL.members
     );
     vi.spyOn(usersApi, 'fetchUsers').mockResolvedValue([MANAGER_USER, MEMBER_USER]);
+    vi.spyOn(tasksApi, 'fetchTaskHistory').mockResolvedValue([]);
   });
 
   it('renders project tasks with legal moves only, allows members to create tasks, and restricts delete to managers', async () => {

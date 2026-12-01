@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   Calendar,
   CheckCircle2,
-  History,
   Pencil,
   Trash2,
 } from 'lucide-react';
@@ -21,6 +20,7 @@ import {
 } from '@/components/tasks/TaskBadges';
 import { TaskDependenciesCard } from '@/components/tasks/TaskDependenciesCard';
 import { TaskFormModal } from '@/components/tasks/TaskFormModal';
+import { TaskHistoryCard } from '@/components/tasks/TaskHistoryCard';
 import { TaskStatusActions } from '@/components/tasks/TaskStatusActions';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -229,23 +229,7 @@ export function TaskDetailPage() {
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <TaskDependenciesCard task={task} />
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
-                <History className="h-4 w-4 text-primary" />
-                <span>Activity Timeline &amp; Comments</span>
-              </CardTitle>
-              <CardDescription>
-                Immutable task history and team comments will appear here in UI Module 09.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">
-                Timeline feed and comment composer will be wired in UI Module 09.
-              </p>
-            </CardContent>
-          </Card>
+          <TaskHistoryCard taskId={task.id} />
         </div>
 
         <div className="lg:col-span-1">
